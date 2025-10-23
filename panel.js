@@ -69,13 +69,6 @@ function renderTpl(list) {
             usage_id
         } = item;
 
-        if(data && data.hipo_type && data.hipo_type === 'action_cdn_request') {
-            const { url } = JSON.parse(data.json_str);
-            if(/.*cf\.shopee\..+\/file\/$/.test(url)) {
-                console.log('图片链接异常！');
-            }
-        }
-
 		return `<table class="table table-bordered table-condensed ${(page_type === 'game_hipo_track' && usage_id === 1) ? '' : 'table-report'}">
 		<thead>
 			<tr class="success">
